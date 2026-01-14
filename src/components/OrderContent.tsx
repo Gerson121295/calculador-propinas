@@ -1,13 +1,17 @@
+
 import { formatCurrency } from "../helpers"
-import type { MenuItem, OrderItem } from "../types"
+import type { OrderActions } from "../reducer/order-reducers";
+import type { OrderItem } from "../types"
+import { type Dispatch } from 'react';
 
 type OrderContentProps = {
     order: OrderItem[]
-    removeItem: (id: MenuItem['id']) => void
+    dispatch: Dispatch<OrderActions>
+    //dispatch: React.ActionDispatch<[action: OrderActions]>
 }
 
 
-const OrderContent = ({ order, removeItem }: OrderContentProps) => {
+const OrderContent = ({ order, dispatch }: OrderContentProps) => {
 
   return (
     <div>
@@ -33,7 +37,9 @@ const OrderContent = ({ order, removeItem }: OrderContentProps) => {
                       </div>
                         <button
                           className="bg-red-600 h-8 w-8 rounded-full text-white font-black"
-                          onClick={() => removeItem(item.id)}
+                          onClick={() =>  dispatch(
+                              {type: 'remove-item', payload: {id: item.id  }}
+                          )} 
                         >
                           X
                         </button>

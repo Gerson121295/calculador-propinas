@@ -1,16 +1,15 @@
-import { useCallback } from "react"
+import { useCallback,  type Dispatch  } from "react"
 import type { OrderItem } from "../types"
 import { formatCurrency } from "../helpers"
+import type { OrderActions } from "../reducer/order-reducers"
 
 type OrdersTotalProps  = {
     order: OrderItem[],
     tip: number,
-    placeOrder: () => void
+    dispatch: Dispatch<OrderActions>
 }
 
-const OrdersTotal = ({order, tip, placeOrder }:OrdersTotalProps ) => {
-
-   
+const OrdersTotal = ({order, tip, dispatch}:OrdersTotalProps ) => {
 
 //  useMemo → Memoriza valores   -   useCallback → Memoriza funciones
 /*
@@ -77,7 +76,9 @@ const OrdersTotal = ({order, tip, placeOrder }:OrdersTotalProps ) => {
     <button
         className="w-full bg-black p-3 uppercase text-white font-bold mt-10 disabled:opacity-10"
         disabled={totalAmount() === 0}
-        onClick={placeOrder }
+        onClick={() => dispatch(
+            {type:'place-order'}
+        ) }
     >
         Total a Pagar
     </button>
